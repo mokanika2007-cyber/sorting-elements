@@ -1,0 +1,78 @@
+=============================================
+CORRECTNESS CHECK
+=============================================
+Input    : [5, 2, 9, 1, 5, 6]
+Expected : [1, 2, 5, 5, 6, 9]
+Insertion: [1, 2, 5, 5, 6, 9]
+Merge    : [1, 2, 5, 5, 6, 9]
+Quick    : [1, 2, 5, 5, 6, 9]
+
+Generating datasets...
+Running experiments...
+
+======================================================================
+TIMING RESULTS TABLE  (milliseconds)
+======================================================================
+Input Type           Size   Insertion Sort   Merge Sort   Quick Sort
+----------------------------------------------------------------------
+random               1000          14.1560       1.4892       0.9383
+random               5000         407.4727       8.3126       5.6491
+random              10000        1553.5909      18.0848      11.4445
+----------------------------------------------------------------------
+sorted               1000           0.1363       0.9677      30.3695
+sorted               5000           0.3668       4.7558     903.3118
+sorted              10000           0.9092      11.2388    3597.8473
+----------------------------------------------------------------------
+reverse_sorted       1000          23.7366       0.8714      31.6716
+reverse_sorted       5000         731.5052       5.0490     583.2299
+reverse_sorted      10000        2974.5118      11.0343    2276.8396
+----------------------------------------------------------------------
+
+======================================================================
+TASK 3 - ANALYSIS AND COMPARISON REPORT
+======================================================================
+
+1. RANDOM INPUT
+---------------
+- Insertion Sort is slowest (O(n^2)) - lots of shifting needed.
+- Merge Sort and Quick Sort are much faster (O(n log n)).
+- Quick Sort is slightly faster than Merge Sort in practice
+  because it sorts in-place (no extra memory needed).
+
+2. SORTED INPUT
+---------------
+- Insertion Sort is FASTEST here! Best case = O(n).
+  Each element is already in place, inner loop never runs.
+- Merge Sort is still O(n log n), no change.
+- Quick Sort is SLOWEST here - WORST CASE O(n^2).
+  Last element pivot is always the max, so one partition
+  gets n-1 elements and other gets 0. Very unbalanced!
+
+3. REVERSE SORTED INPUT
+------------------------
+- Insertion Sort is slowest again O(n^2).
+  Every element shifts all the way to the front.
+- Merge Sort is fast and consistent O(n log n).
+- Quick Sort is slow again O(n^2) - same reason as sorted.
+  Last element pivot is always the minimum.
+
+4. O(n^2) vs O(n log n) - THEORY vs PRACTICE
+----------------------------------------------
+For n = 10,000:
+  O(n^2)      = 100,000,000 operations
+  O(n log n)  =     130,000 operations  (770x fewer!)
+
+As n grows 10x: Insertion Sort time grows ~100x (n^2 confirmed)
+                Merge Sort time grows ~13x  (n log n confirmed)
+
+5. STABILITY AND MEMORY
+------------------------
+Algorithm        Stable?    Memory
+----------------------------------------------
+Insertion Sort    YES        O(1)      - in-place
+Merge Sort        YES        O(n)      - out-of-place
+Quick Sort        NO         O(log n)  - in-place
+
+Stable = equal elements keep their original order.
+Merge Sort uses extra memory (creates new lists).
+Insertion and Quick Sort sort within the same list.
